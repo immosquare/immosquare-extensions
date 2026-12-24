@@ -2,8 +2,8 @@
 module ImmosquareExtensions
   module ApplicationRecord
     ##============================================================##
-    ## On ajoute une méthode dig pour pouvoir accéder à des
-    ## attributs imbriqués sans avoir à vérifier si les objets
+    ## Reads nested attributes without checking each object on the
+    ## way: returns nil as soon as one of them is missing.
     ## user.dig(:user_profile, :user_card_type, :slug)
     ##============================================================##
     def dig(*keys)

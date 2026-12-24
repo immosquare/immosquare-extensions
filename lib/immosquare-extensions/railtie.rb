@@ -6,7 +6,7 @@ module ImmosquareExtensions
     initializer("immosquare_extensions.active_record") do
       ActiveSupport.on_load(:active_record) do
         ##============================================================##
-        ## Pour ajouter des méthodes à ActiveRecord::Base
+        ## Adds the gem's methods to ActiveRecord::Base
         ##============================================================##
         ActiveRecord::Base.include(ImmosquareExtensions::ApplicationRecord)
       end

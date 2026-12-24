@@ -1,3 +1,5 @@
+require "json"
+
 module ImmosquareExtensions
   module SharedMethods
     private
@@ -10,18 +12,25 @@ module ImmosquareExtensions
       when Hash, Array
         dump_beautify_json(value, align, indent_size, indent + indent_size)
       when String
-        escaped_value = value
-          .gsub("\\", "\\\\\\")
-          .gsub("\"", "\\\"")
-          .gsub("\r", "\\r")
-          .gsub("\n", "\\n")
-          .gsub("\t", "\\t")
-        "\"#{escaped_value}\""
+        JSON.generate(value)
       when NilClass
         "null"
-      else
+      when Numeric, TrueClass, FalseClass
         value.to_s
+      else
+        JSON.generate(value.to_s)
       end
+    end
+
+    ##============================================================##
+    ## Options shared by Array#to_beautiful_json and
+    ## Hash#to_beautiful_json. An invalid option falls back to its
+    ## default instead of raising.
+    ##============================================================##
+    def beautify_json_with_options(options)
+      align       = [true, false].include?(options[:align]) ? options[:align] : true
+      indent_size = options[:indent_size].to_i.between?(1, 10) ? options[:indent_size] : 2
+      dump_beautify_json(self, align, indent_size)
     end
 
     ##============================================================##
@@ -44,21 +53,22 @@ module ImmosquareExtensions
           key, value = hash.first
           if !value.is_a?(Array)
             value_str = json_representation(value, align, indent_size, indent)
-            return "{\"#{key}\": #{value_str}}"
+            return "{#{JSON.generate(key.to_s)}: #{value_str}}"
           end
         end
 
-        max_key_length = align ? hash.keys.map(&:to_s).map(&:length).max : 0
+        json_keys      = hash.keys.map {|key| JSON.generate(key.to_s) }
+        max_key_length = align ? json_keys.map(&:length).max : 0
 
-        json_parts = hash.map do |key, value|
+        json_parts = json_keys.zip(hash.values).map do |json_key, value|
           value_str = json_representation(value, align, indent_size, indent)
           spacing   =
             if value.is_a?(Hash)
               space
             else
-              align ? space * (max_key_length - key.to_s.length + 1) : space
+              align ? space * (max_key_length - json_key.length + 1) : space
             end
-          "#{space * (indent + indent_size)}\"#{key}\":#{spacing}#{value_str}"
+          "#{space * (indent + indent_size)}#{json_key}:#{spacing}#{value_str}"
         end
 
         "{\n#{json_parts.join(",\n")}\n#{space * indent}}"

@@ -74,6 +74,18 @@ describe(Hash) do
   end
 
   describe("#to_beautiful_json") do
+    it("stays valid JSON for keys and values that need escaping") do
+      input = {"say \"hi\"" => "bell\u0007 and \b", "nested" => {"a\\b" => "x"}, "plain" => 1}
+
+      expect(JSON.parse(input.to_beautiful_json)).to(eq(input))
+    end
+
+    it("quotes values that have no JSON type") do
+      result = {:status => :active, :at => Time.at(0).utc}.to_beautiful_json
+
+      expect(JSON.parse(result)).to(eq("status" => "active", "at" => "1970-01-01 00:00:00 UTC"))
+    end
+
     it("returns empty hash as '{}'") do
       expect({}.to_beautiful_json).to(eq("{}"))
     end

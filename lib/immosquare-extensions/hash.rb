@@ -87,11 +87,7 @@ class Hash
   ## hash.to_beautiful_json(:align => true, :indent_size => 2)
   ##============================================================##
   def to_beautiful_json(**options)
-    options               = {}.merge(options)
-    options[:align]       = true if ![true, false].include?(options[:align])
-    options[:indent_size] = 2    if options[:indent_size].to_i <= 0 || options[:indent_size].to_i > 10
-
-    dump_beautify_json(self, options[:align], options[:indent_size])
+    beautify_json_with_options(options)
   end
 
 

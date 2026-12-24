@@ -21,7 +21,10 @@ class Array
   end
 
   ##============================================================##
-  ## A json file can be a hash or an array. This method will
+  ## Returns a beautifully formatted JSON string representation of
+  ## the array, since a JSON file can hold an array at its root.
+  ## Takes the same options as Hash#to_beautiful_json.
+  ##
   ## test.json
   ## [
   ##   {"name": "Alice"},
@@ -31,11 +34,7 @@ class Array
   ## ]
   ##============================================================##
   def to_beautiful_json(**options)
-    options               = {}.merge(options)
-    options[:align]       = true if ![true, false].include?(options[:align])
-    options[:indent_size] = 2    if options[:indent_size].to_i <= 0 || options[:indent_size].to_i > 10
-
-    dump_beautify_json(self, options[:align], options[:indent_size])
+    beautify_json_with_options(options)
   end
 
 

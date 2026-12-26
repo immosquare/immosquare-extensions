@@ -22,7 +22,7 @@ bundle exec rspec     # Run tests
 *`titleize_place` and `titleize_name` require ActiveSupport
 
 **Other files:**
-- `shared_methods.rb` - Internal helpers (`dump_beautify_json`)
+- `shared_methods.rb` - Internal JSON helpers shared by Hash and Array (`beautify_json_with_options`, `dump_beautify_json`, `json_representation`)
 - `railtie.rb` - Auto-loads ApplicationRecord extensions in Rails
 
 ## External dependencies

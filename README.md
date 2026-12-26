@@ -1,6 +1,6 @@
 ---
 created_at: "2023-09-25"
-updated_at: "2026-09-30"
+updated_at: "2026-12-26"
 locale: en
 tags:
   - app:immosquare-extensions
@@ -130,6 +130,8 @@ Both methods normalize through ActiveSupport's `humanize` first, which has three
 | ------------- | --------- | -------------------------------------------------------------------------------------------- |
 | `align`       | `true`    | Aligns colons in key-value pairs                                                             |
 | `indent_size` | `2`       | Number of spaces per indentation level. Values `<= 0` or `> 10` fall back to the default `2` |
+
+The output is always valid JSON. Keys and strings are escaped, and a value JSON has no type for (a symbol, a date, a time) is written as a quoted string. A nested hash with a single pair and a one-element array stay on one line (`{"b": 1}`, `[1]`).
 
 ```ruby
 hash = {

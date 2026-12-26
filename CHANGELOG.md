@@ -1,3 +1,8 @@
+## [0.2.1] - 2026-12-26
+
+### Fixed
+- `to_beautiful_json`: hash keys are escaped like values, control characters are written as valid JSON escapes, and values without a JSON type (symbols, dates, times…) are quoted instead of written as bare text. The output could previously be invalid JSON
+
 ## [0.2.0] - 2026-08-26
 
 ### Added
